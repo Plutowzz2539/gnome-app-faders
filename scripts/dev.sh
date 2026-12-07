@@ -5,10 +5,10 @@ src="$scripts/../extension"
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 mkdir -p "$stage/data/gnome-shell/extensions" "$stage/config"
-ln -s "$src" "$stage/data/gnome-shell/extensions/app-faders@local"
+ln -s "$src" "$stage/data/gnome-shell/extensions/app-faders@plutowzz2539.github.io"
 export XDG_DATA_DIRS="${XDG_DATA_HOME:-$HOME/.local/share}:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
 export XDG_DATA_HOME="$stage/data" XDG_CONFIG_HOME="$stage/config" GSETTINGS_BACKEND=keyfile
-gsettings set org.gnome.shell enabled-extensions "['app-faders@local']"
+gsettings set org.gnome.shell enabled-extensions "['app-faders@plutowzz2539.github.io']"
 export GDK_BACKEND=wayland
 runner=()
 if [[ ! -x /usr/libexec/mutter-devkit ]]; then

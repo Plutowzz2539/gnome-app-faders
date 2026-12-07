@@ -8,7 +8,7 @@ GNOME 快捷设置里的应用音量合成器。点击主音量右侧的合成�
 
 ```sh
 make pack
-gnome-extensions install --force dist/app-faders@local.shell-extension.zip
+gnome-extensions install --force dist/app-faders@plutowzz2539.github.io.shell-extension.zip
 ```
 
 重新登录后，在「扩展」中启用 **App Faders**。

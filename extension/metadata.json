@@ -1,6 +1,9 @@
 {
-  "uuid": "app-faders@local",
+  "uuid": "app-faders@plutowzz2539.github.io",
   "name": "App Faders",
   "description": "在快捷设置中单独调节每个应用的音量。点击主音量右侧的合成器按钮，拖动应用图标下方的推子。",
-  "shell-version": ["50"]
+  "shell-version": [
+    "50"
+  ],
+  "url": "https://github.com/Plutowzz2539/gnome-app-faders"
 }
