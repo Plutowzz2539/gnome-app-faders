@@ -1,0 +1,7 @@
+.af-page { padding: 0; }
+.af-list { spacing: 4px; padding: 2px; }
+.af-column { width: 44px; padding: 3px; spacing: 2px; border-radius: 10px; background-color: rgba(128,128,128,0.12); }
+.af-level { text-align: center; font-size: .85em; font-weight: bold; }
+.af-track { background-color: rgba(128,128,128,0.32); border-radius: 2px; }
+.af-fill { background-color: #62ca81; border-radius: 2px; }
+.af-handle { color: #fafafa; }
