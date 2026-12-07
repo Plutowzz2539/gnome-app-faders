@@ -1,1 +1,6 @@
-{"uuid":"app-faders@local","name":"应用音量合成器","description":"在快捷设置音量行切换到按应用分组的竖向合成器。","shell-version":["50"],"version":6}
+{
+  "uuid": "app-faders@local",
+  "name": "App Faders",
+  "description": "在快捷设置中单独调节每个应用的音量。点击主音量右侧的合成器按钮，拖动应用图标下方的推子。",
+  "shell-version": ["50"]
+}

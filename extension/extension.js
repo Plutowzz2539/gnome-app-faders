@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
@@ -243,10 +244,16 @@ export default class AppFaders extends Extension {
         if (key === this.meterKey) return;
         this.stopMeters();
         if (!indices.length) return;
-        const helper = this.dir.get_child('peaks').get_path();
-        // The system loader also works when the extension installer strips +x.
-        const proc = Gio.Subprocess.new(['/lib64/ld-linux-x86-64.so.2', helper, ...indices.map(String)],
-            Gio.SubprocessFlags.STDOUT_PIPE);
+        if (!GLib.find_program_in_path('pw-dump')) return;
+        const meterScript = this.dir.get_child('meters.js').get_path();
+        let proc;
+        try {
+            proc = Gio.Subprocess.new(['gjs', '-m', meterScript, ...indices.map(String)],
+                Gio.SubprocessFlags.STDOUT_PIPE);
+        } catch (error) {
+            console.error('App Faders peak monitor:', error);
+            return;
+        }
         this.meterKey = key;
         this.meterProcess = proc;
         const cancel = this.readCancel = new Gio.Cancellable();
